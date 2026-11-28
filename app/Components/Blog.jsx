@@ -43,7 +43,7 @@ const Blog = ({ content }) => {
         {/* Blog grid */}
         <div className="grid grid-cols-1 gap-x-6 gap-y-14 md:grid-cols-2 lg:grid-cols-3">
           {currentPosts.map((post) => (
-            <PostCard key={post.slug} post={post} readMoreText={meta.readMoreText} />
+            <PostCard key={post.slug} post={post} />
           ))}
         </div>
 

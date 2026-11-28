@@ -71,6 +71,10 @@ export default {
           'from, to': { opacity: '1' },
           '50%': { opacity: '0' },
         },
+        roleIn: {
+          '0%': { opacity: '0', transform: 'translateY(70%)', filter: 'blur(4px)' },
+          '100%': { opacity: '1', transform: 'translateY(0)', filter: 'blur(0)' },
+        },
       },
       animation: {
         'slide-up': 'slideUp 0.6s ease-out forwards',
@@ -79,6 +83,7 @@ export default {
         'scale-in': 'scaleIn 0.5s ease-out forwards',
         'fade-in-up': 'fadeInUp 0.6s ease-out forwards',
         'blink-caret': 'blinkCaret 0.75s step-end infinite',
+        'role-in': 'roleIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) both',
       },
     },
   },

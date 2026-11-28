@@ -19,8 +19,10 @@
     "darkModeLabel": "Dark Mode"
   },
   "hero": {
-    "title": "Step into the World of Data",
-    "subtitle": "I don't just follow trends. I turn data into insights and strategy.",
+    "greeting": "Hello, I'm",
+    "title": "Md Shakil Hossen",
+    "roles": ["SEO/AEO Specialist", "Web Intelligence", "Workflow Automation", "Prompt Engineering", "Web Developer"],
+    "subtitle": "I turn raw web data into insights, automation and strategy that help brands get found on Google and in AI answers.",
     "profileAlt": "Md Shakil Hossen",
     "ctaPrimary": { "text": "Discover My Story", "href": "/about" },
     "ctaSecondary": { "text": "Get In Touch", "href": "/contact" },
@@ -33,8 +35,7 @@
       { "name": "Quran Mazid", "href": "https://quranmazid.com/", "logo": "https://quranmazid.com/assets/global/favicon.svg", "logoClass": "invert", "showName": true },
       { "name": "Masarna", "href": "https://www.meetmasarna.ae/", "logo": "https://cdn.prod.website-files.com/6a3b50f623bd5888f673c3dc/6a61b37ff0b80654705e6d51_Bilingual%20Logo%20(on%20Light%20BG)%20(4).svg", "logoClass": "invert" },
       { "name": "RS Automart", "href": "https://rsautomart.shop/", "logo": "https://www.rsautomart.shop/logo-small.webp", "logoClass": "white", "logoScale": 1, "logoCrop": "wordmark", "logoOffsetY": -2 }
-    ],
-    "backgroundImage": "https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80"
+    ]
   },
   "focus": {
     "statement": "I specialize in web intelligence, SEO/AEO, workflow automation and turning raw web data into decisions and getting brands found on Google and in *AI answers.*",
@@ -49,7 +50,8 @@
   },
   "about": {
     "eyebrow": "About me",
-    "heading": "Web intelligence, made *actionable*",
+    "heading": "{rotate}, made *actionable*",
+    "headingRotate": ["Web intelligence", "SEO/AEO", "Workflow automation", "Prompt engineering", "Web development"],
     "title": "Who I AM",
     "subtitle": "Introduction",
     "content": [
@@ -63,13 +65,15 @@
         "iconKey": "project_icon",
         "iconDarkKey": "project_icon_dark",
         "title": "Projects",
-        "content": "Built 50+ systems across SEO, automation, reporting, and web development - each designed to reduce manual work and surface clear priorities."
+        "stat": "50+",
+        "statLabel": "Systems built",
+        "content": "Spanning SEO/AEO, workflow automation, reporting, web strategy and web development. Each one cuts manual work and turns data into clear priorities."
       },
       {
         "iconKey": "code_icon",
         "iconDarkKey": "code_icon_dark",
         "title": "Technical Skills",
-        "content": "**Programming & Web:** Python, SQL, React JS, JavaScript, Tailwind CSS\n**SEO Tools:** SEMrush, Ahrefs, GSC, GA4, GTM\n**Data Analysis:** Power BI, Excel/Sheets\n**Advanced Analytics:** NumPy, Pandas, BeautifulSoup, Selenium"
+        "content": "**SEO & AEO:** Technical SEO, On-Page SEO, Off-Page SEO, Schema Markup, AI Search Visibility, GSC, GA4, GTM, Ahrefs, Semrush\n**AI & Automation:** Prompt Engineering, LLM Workflows, Python Automation\n**Web Intelligence:** Web Scraping, BeautifulSoup, Selenium, Pandas, NumPy, SQL\n**Reporting:** Power BI, Excel/Sheets, GA4 Dashboards\n**Web Development:** Next.js, React, JavaScript, Tailwind CSS, Sanity, WordPress, Webflow"
       }
     ],
     "toolsSectionTitle": "Tools I Use"
@@ -230,28 +234,28 @@
   "blogSection": {
     "eyebrow": "Blog",
     "heading": "Insights from *real projects*",
-    "description": "Guides and notes on AI automation, SEO, and data, written from hands-on work.",
     "readMoreText": "Read more",
     "actionText": "All articles"
   },
   "contact": {
     "eyebrow": "Contact",
-    "heading": "Have an SEO, automation, or data problem worth *solving?*",
+    "heading": "Got an SEO, AEO or automation challenge? Let's *solve it.*",
     "title": "Connect with Me",
-    "content": "Tell me what is manual, unclear, or underperforming - I’ll reply within two business days.",
+    "content": "Tell me what feels manual, unclear or underperforming. I'll come back with practical next steps, not a sales pitch.",
     "emailLabel": "Email",
     "email": "being.shakill@gmail.com",
-    "locationLabel": "Based in",
-    "location": "Dhaka, Bangladesh",
-    "bookCallText": "Book an intro call",
+    "responseLabel": "Response time",
+    "responseText": "Within two business days",
+    "bookCallText": "Book a 30-min intro call",
     "bookCallHref": "https://calendly.com/being-shakill/30min",
-    "formTitle": "Prefer to write? Send a message",
+    "formTitle": "Prefer to write?",
+    "formSubtitle": "Send a quick message and I'll reply by email.",
     "nameLabel": "Your name",
     "emailFieldLabel": "Your email",
     "messageLabel": "Your message",
     "namePlaceholder": "Jane Doe",
     "emailPlaceholder": "jane@company.com",
-    "messagePlaceholder": "Tell me a little about your project...",
+    "messagePlaceholder": "What are you working on, and where are you stuck?",
     "submitText": "Send message",
     "sendingText": "Sending...",
     "successText": "Thanks! Your message is on its way. I'll reply soon.",
@@ -259,7 +263,7 @@
   },
   "footer": {
     "brandName": "Md Shakil Hossen",
-    "content": "Web intelligence, automation, and SEO systems that help teams make clearer decisions.",
+    "content": "I help brands get found on Google and in AI answers through SEO/AEO, web intelligence and workflow automation.",
     "email": "being.shakill@gmail.com",
     "phone": "+880 1755780537",
     "location": "Dhaka, Bangladesh",

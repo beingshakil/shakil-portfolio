@@ -52,11 +52,15 @@ const Services = ({ content }) => {
               {item.content}
             </p>
             <div className="mt-auto pt-7">
-              <p className="border-t border-gray-200 pt-4 font-eyebrow text-[10px] font-bold uppercase tracking-[0.18em] text-primary dark:border-white/10 dark:text-secondary">
-                <span className="text-gray-500 dark:text-gray-400">Deliverable</span>
-                <span className="mx-2 text-gray-300 dark:text-white/20">/</span>
-                {item.deliverable}
-              </p>
+              {/* Fixed two-line footer (label, then value) so dividers line up across cards */}
+              <div className="border-t border-gray-200 pt-4 dark:border-white/10">
+                <p className="font-eyebrow text-[10px] font-bold uppercase tracking-[0.18em] text-gray-500 dark:text-gray-400">
+                  Deliverable
+                </p>
+                <p className="mt-1.5 truncate text-sm font-semibold text-dark dark:text-white">
+                  {item.deliverable}
+                </p>
+              </div>
             </div>
           </div>
         ))}

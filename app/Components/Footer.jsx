@@ -37,7 +37,11 @@ const Footer = ({ content }) => {
     <footer className="w-full overflow-hidden border-t border-white/10 bg-deep text-white/70 px-4 sm:px-6 lg:px-[8%] pt-16 md:pt-20 dark:bg-[#050506]">
       <div className="max-w-7xl mx-auto">
         <div className="grid grid-cols-2 gap-x-8 gap-y-12 sm:grid-cols-3 lg:grid-cols-12">
-          <div className="lg:col-span-2">
+          <div className="col-span-2 sm:col-span-3 lg:col-span-5">
+            <p className="text-2xl font-semibold tracking-tight text-white">{content.brandName}</p>
+            <p className="mt-3 max-w-md text-[15px] leading-relaxed text-white/60">{content.content}</p>
+          </div>
+          <div className="lg:col-span-2 lg:col-start-7">
             <LinkColumn title={content.quickLinksTitle} links={content.quickLinks} />
           </div>
           <div className="lg:col-span-2">
@@ -45,22 +49,6 @@ const Footer = ({ content }) => {
           </div>
           <div className="lg:col-span-2">
             <LinkColumn title={content.followMeTitle} links={social} />
-          </div>
-
-          <div className="col-span-2 sm:col-span-3 lg:col-span-5 lg:col-start-8">
-            <p className="text-lg leading-relaxed text-white/70">{content.content}</p>
-            <Link
-              href={content.ctaHref}
-              className="mt-8 inline-flex items-center gap-2 rounded-full border border-secondary/60 px-7 py-3.5 text-sm font-semibold text-secondary transition-colors duration-300 hover:bg-secondary hover:text-dark"
-            >
-              {content.ctaText}
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="h-4 w-4" aria-hidden="true">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
-              </svg>
-            </Link>
-            <a href={`mailto:${content.email}`} className="mt-6 block text-sm text-white/60 hover:text-white transition-colors">
-              {content.email}
-            </a>
           </div>
         </div>
 

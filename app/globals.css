@@ -311,3 +311,22 @@ body {
   font-family: var(--font-display-condensed), Impact, 'Arial Narrow', sans-serif;
   font-weight: 400;
 }
+
+/* Hero "trusted by" logo strip: monochrome per theme, original colors on hover (light). */
+.brand-logo {
+  filter: var(--logo-light);
+  opacity: 0.55;
+  transition: opacity 0.3s ease, filter 0.3s ease;
+}
+.dark .brand-logo {
+  filter: var(--logo-dark);
+  opacity: 0.6;
+}
+.brand-item:hover .brand-logo {
+  filter: var(--logo-light-hover);
+  opacity: 1;
+}
+.dark .brand-item:hover .brand-logo {
+  filter: var(--logo-dark);
+  opacity: 1;
+}

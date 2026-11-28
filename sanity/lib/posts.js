@@ -60,7 +60,7 @@ function toPost(doc) {
     category: doc.category || '',
     subtitle: doc.category || '',
     image: hasCover ? urlFor(doc.coverImage).width(1600).fit('max').url() : null,
-    cardImage: hasCover ? urlFor(doc.coverImage).width(800).height(480).fit('crop').url() : null,
+    cardImage: hasCover ? urlFor(doc.coverImage).width(800).height(450).fit('crop').url() : null,
     ogImage: hasCover ? urlFor(doc.coverImage).width(1200).height(630).fit('crop').url() : null,
     imageAlt: doc.coverImage?.alt || doc.title,
     date: formatDate(doc.publishedAt),

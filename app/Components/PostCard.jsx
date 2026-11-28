@@ -1,62 +1,46 @@
 "use client"
 // One blog card, shared by the homepage Blog section and /explore.
+// Image, category, title, then date and reading time. The title link is
+// stretched over the whole card, so the full card is one click target.
 import Link from 'next/link';
-import { ArrowLink } from './SectionHeading';
 
-const Dot = () => <span className="h-1 w-1 rounded-full bg-gray-300 dark:bg-gray-600" aria-hidden="true" />;
-
-export default function PostCard({ post, readMoreText = 'Read more' }) {
+export default function PostCard({ post }) {
   const href = `/blog/${post.slug}`;
   const image = post.cardImage || post.image;
 
   return (
-    <article className="group flex flex-col">
-      <Link
-        href={href}
-        tabIndex={-1}
-        aria-hidden="true"
-        className="block aspect-[16/10] overflow-hidden rounded-2xl bg-primary/10"
-      >
+    <article className="group relative flex flex-col">
+      <div className="aspect-[16/9] overflow-hidden rounded-xl bg-primary/10">
         {image ? (
           <img
             src={image}
             alt=""
             loading="lazy"
-            className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+            className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04] motion-reduce:transition-none"
           />
         ) : (
           <span className="flex h-full w-full items-center justify-center font-eyebrow text-xs uppercase tracking-[0.25em] text-primary">
             {post.category}
           </span>
         )}
-      </Link>
-
-      <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 font-eyebrow text-[11px] uppercase tracking-[0.18em] text-gray-500 dark:text-gray-400">
-        <span className="font-bold text-accent">{post.category}</span>
-        <Dot />
-        <time dateTime={post.isoDate}>{post.date}</time>
-        <Dot />
-        <span>{post.readingMinutes} min read</span>
       </div>
 
-      <h3 className="mt-3 text-lg font-semibold leading-snug tracking-tight text-dark dark:text-white">
-        <Link href={href} className="transition-colors hover:text-primary dark:hover:text-secondary">
+      <p className="mt-4 text-sm font-medium text-accent">{post.category}</p>
+
+      <h3 className="mt-1.5 text-xl font-semibold leading-snug tracking-tight text-dark dark:text-white">
+        <Link
+          href={href}
+          className="bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_1px] bg-left-bottom bg-no-repeat transition-[background-size] duration-500 group-hover:bg-[length:100%_1px] focus:outline-none after:absolute after:inset-0 after:rounded-xl focus-visible:after:ring-2 focus-visible:after:ring-primary focus-visible:after:ring-offset-4 dark:focus-visible:after:ring-secondary dark:focus-visible:after:ring-offset-darkTheme"
+        >
           {post.heading}
         </Link>
       </h3>
 
-      {post.metadata?.description && (
-        <p className="mt-2 text-sm leading-relaxed text-gray-600 dark:text-gray-400 line-clamp-2">
-          {post.metadata.description}
-        </p>
-      )}
-
-      <div className="mt-auto pt-5">
-        <ArrowLink href={href}>
-          {readMoreText}
-          <span className="sr-only">: {post.heading}</span>
-        </ArrowLink>
-      </div>
+      <p className="mt-2.5 flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400">
+        <time dateTime={post.isoDate}>{post.date}</time>
+        <span aria-hidden="true">·</span>
+        <span>{post.readingMinutes} min read</span>
+      </p>
     </article>
   );
 }

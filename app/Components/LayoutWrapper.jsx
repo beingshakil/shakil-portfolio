@@ -2,6 +2,7 @@
 import { usePathname } from "next/navigation";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
+import SmoothScroll from "./SmoothScroll";
 import { useTheme } from "../context/ThemeContext";
 import content from "../data/homepage.json";
 
@@ -16,6 +17,7 @@ export default function LayoutWrapper({ children }) {
 
   return (
     <>
+      <SmoothScroll />
       <Navbar isDarkMode={isDarkMode} setIsDarkMode={setIsDarkMode} content={content.navbar} />
       {children}
       <Footer content={content.footer} />

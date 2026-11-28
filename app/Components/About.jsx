@@ -59,7 +59,7 @@ function SkillRows({ text }) {
         const label = match ? match[1].replace(/:$/, "") : "";
         const value = match ? match[2] : line;
         return (
-          <div key={line} className="grid gap-1 py-3 sm:grid-cols-[11rem_1fr] sm:gap-4">
+          <div key={line} className="grid gap-0.5 py-2.5 text-[15px] leading-snug first:pt-0 last:pb-0 sm:grid-cols-[9.5rem_1fr] sm:gap-4">
             <dt className="font-semibold text-dark dark:text-white">{label}</dt>
             <dd className="text-gray-600 dark:text-gray-400">{value}</dd>
           </div>
@@ -76,6 +76,7 @@ const About = ({ content, action, imagePriority = false }) => {
       <SectionHeading
         eyebrow={content.eyebrow}
         heading={content.heading}
+        headingRotate={content.headingRotate}
         description={content.description}
         action={action}
       />
@@ -145,23 +146,31 @@ const About = ({ content, action, imagePriority = false }) => {
       </div>
 
       {/* Highlight cards */}
-      <div className="mt-16 md:mt-20 grid gap-6 md:grid-cols-2">
+      <div className="mt-14 md:mt-16 grid gap-5 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
         {content.cards.map((card) => {
           const isProjects = card.title === "Projects";
           return (
             <div
               key={card.title}
-              className="group flex flex-col rounded-2xl border border-gray-200 bg-white p-8 md:p-10 transition-colors duration-300 hover:border-primary/40 dark:border-white/10 dark:bg-white/[0.04]"
+              className="group flex flex-col rounded-2xl border border-gray-200 bg-white p-6 md:p-7 transition-colors duration-300 hover:border-primary/40 dark:border-white/10 dark:bg-white/[0.04]"
             >
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 transition-colors duration-300 group-hover:bg-primary dark:bg-white/10">
-                <Image src={assets[card.iconKey]} alt="" className="h-6 w-6 icon-mono" width={24} height={24} />
+              <div className="flex items-center gap-3">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 transition-colors duration-300 group-hover:bg-primary dark:bg-white/10">
+                  <Image src={assets[card.iconKey]} alt="" className="h-5 w-5 icon-mono" width={20} height={20} />
+                </div>
+                <h3 className="text-lg font-semibold tracking-tight text-dark dark:text-white">{card.title}</h3>
               </div>
-              <h3 className="mt-6 text-xl font-semibold tracking-tight text-dark dark:text-white">{card.title}</h3>
-              <div className="mt-3 text-gray-600 dark:text-gray-400 leading-relaxed">
+              {card.stat && (
+                <p className="mt-6 flex items-baseline gap-3">
+                  <span className="text-5xl font-semibold tracking-tight text-dark dark:text-white">{card.stat}</span>
+                  <span className="font-eyebrow text-[11px] uppercase tracking-[0.2em] text-accent">{card.statLabel}</span>
+                </p>
+              )}
+              <div className={`${card.stat ? 'mt-3' : 'mt-4'} text-gray-600 dark:text-gray-400 leading-relaxed`}>
                 {card.content.includes("\n") ? <SkillRows text={card.content} /> : <p>{withBold(card.content)}</p>}
               </div>
               {isProjects && (
-                <div className="mt-auto pt-6">
+                <div className="mt-auto pt-5">
                   <ArrowLink href="/work">See my work</ArrowLink>
                 </div>
               )}

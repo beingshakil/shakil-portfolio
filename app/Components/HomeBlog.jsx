@@ -13,9 +13,9 @@ const HomeBlog = ({ content, posts = [] }) => (
       action={{ href: '/explore', label: content.actionText }}
     />
 
-    <div className="grid grid-cols-1 gap-x-6 gap-y-14 md:grid-cols-3">
+    <div className="grid grid-cols-1 gap-x-6 gap-y-12 md:grid-cols-3">
       {posts.slice(0, 3).map((post) => (
-        <PostCard key={post.slug} post={post} readMoreText={content.readMoreText} />
+        <PostCard key={post.slug} post={post} />
       ))}
     </div>
   </Section>

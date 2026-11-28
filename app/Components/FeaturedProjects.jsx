@@ -1,7 +1,8 @@
 "use client"
-// Featured projects carousel: snap-scrolling cards that bleed off the right
-// edge so the next project peeks in. Arrows + counter in the header, a
-// progress line underneath, swipe on touch and arrow keys on the track.
+// Featured projects carousel: snap-scrolling cards kept inside the content
+// width (1 per view on phones, 2 from tablet up), so no card is ever cut off.
+// Arrows + counter in the header, a progress line underneath, swipe on touch
+// and arrow keys on the track.
 import { useCallback, useEffect, useRef, useState } from 'react';
 import SectionHeading, { ArrowLink } from './SectionHeading';
 
@@ -125,8 +126,8 @@ const FeaturedProjects = ({ projects = [], exploreHref = '/work', heading = DEFA
           </div>
         </div>
 
-        {/* Track: bleeds to the right edge of the viewport */}
-        <div className="-mr-4 sm:-mr-6 lg:mr-[calc((100%_-_100vw)/2)]">
+        {/* Track: stays within the content width */}
+        <div>
           <div
             ref={trackRef}
             tabIndex={0}
@@ -144,7 +145,7 @@ const FeaturedProjects = ({ projects = [], exploreHref = '/work', heading = DEFA
                   data-slide
                   aria-roledescription="slide"
                   aria-label={`${i + 1} of ${total}: ${project.title}`}
-                  className="group w-[85%] shrink-0 snap-start sm:w-[58%] lg:w-[42%] xl:w-[38%]"
+                  className="group w-full shrink-0 snap-start sm:w-[calc((100%_-_1.5rem)/2)]"
                 >
                   {/* Cover: screenshot + brand gradient + website name */}
                   <a
@@ -189,7 +190,7 @@ const FeaturedProjects = ({ projects = [], exploreHref = '/work', heading = DEFA
                     <span className="text-gray-400 dark:text-gray-500">{pad2(i + 1)}</span>
                   </div>
                   <h3 className="sr-only">{project.title}</h3>
-                  <p className="mt-3 text-[15px] leading-relaxed text-gray-600 line-clamp-2 dark:text-gray-400">{project.content}</p>
+                  <p className="mt-3 text-[15px] leading-relaxed text-gray-600 dark:text-gray-400">{project.content}</p>
                   <div className="mt-4 flex flex-wrap gap-2">
                     {(project.features || []).slice(0, 3).map((feat) => (
                       <span key={feat} className="rounded-full border border-dark/10 px-3 py-1 text-xs font-medium text-gray-600 dark:border-white/15 dark:text-gray-300">
@@ -200,8 +201,6 @@ const FeaturedProjects = ({ projects = [], exploreHref = '/work', heading = DEFA
                 </article>
               );
             })}
-            {/* End spacer so the last card can reach the start position */}
-            <div aria-hidden="true" className="w-px shrink-0" />
           </div>
         </div>
 
