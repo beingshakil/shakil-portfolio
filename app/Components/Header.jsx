@@ -141,12 +141,12 @@ const Header = ({ content }) => {
               </p>
             )}
 
-            <h1 className={`${enter} mt-5 text-5xl font-bold leading-[1.05] tracking-tight text-dark dark:text-white sm:text-6xl xl:text-7xl`} style={{ animationDelay: '80ms' }}>
+            <h1 className={`${enter} mt-5 whitespace-nowrap text-[clamp(1.75rem,9vw,3rem)] font-bold leading-[1.05] tracking-tight text-dark dark:text-white sm:whitespace-normal sm:text-6xl xl:text-7xl`} style={{ animationDelay: '80ms' }}>
               {renderAccent(content.title)}
             </h1>
 
             {roles.length > 0 && (
-              <p className={`${enter} mt-5 flex items-center gap-4 text-2xl text-primary dark:text-secondary sm:text-3xl xl:text-4xl`} style={{ animationDelay: '160ms' }}>
+              <p className={`${enter} mt-5 flex items-center gap-4 text-[1.375rem] text-primary dark:text-secondary sm:text-3xl xl:text-4xl`} style={{ animationDelay: '160ms' }}>
                 <span className="sr-only">{roles.join(', ')}</span>
                 <span className="h-px w-10 shrink-0 bg-current sm:w-14" aria-hidden="true" />
                 <span className="relative block h-[1.45em] overflow-hidden" aria-hidden="true">

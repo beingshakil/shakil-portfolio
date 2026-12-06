@@ -8,7 +8,7 @@ import SectionHeading, { ArrowLink } from './SectionHeading';
 
 const DEFAULT_HEADING = {
   eyebrow: 'Featured work',
-  heading: 'Selected systems that made SEO and reporting work *faster*',
+  heading: 'Selected projects that helped brands build, rank and grow *faster*',
   actionText: 'View all projects',
 };
 
